@@ -24,6 +24,12 @@ The first launch installs plugins. Use `:Lazy restore` to restore the pinned
 versions. Language tools such as `rust-analyzer` and `clangd` are installed
 separately and should be on your `PATH`. 
 
+## Themes and fonts
+
+Use `<Leader>ft` to preview and save a colorscheme. Use `<Leader>fF` on
+Linux to select a Ghostty font. Install the corresponding Nerd Font before
+selecting it. Hurmit Nerd Font Mono is available alongside the existing choices.
+
 ## Graph paper in Ghostty
 
 ![Neovim with a graph-paper background in Ghostty](screenshots/neovim-graph.png)

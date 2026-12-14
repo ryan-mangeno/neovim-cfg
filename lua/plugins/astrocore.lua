@@ -92,6 +92,7 @@ return {
         ["<Leader>fF"] = {
           function()
             local fonts = {
+              { label = "Hurmit", family = "Hurmit Nerd Font Mono" },
               { label = "Maple Mono", family = "Maple Mono NF" },
               { label = "0xProto", family = "0xProto Nerd Font Mono" },
               { label = "Fira Code", family = "FiraCode Nerd Font Mono" },

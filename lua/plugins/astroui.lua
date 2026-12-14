@@ -10,6 +10,7 @@ vim.api.nvim_create_autocmd("ColorSchemePre", {
   group = theme_group,
   pattern = {
     "nord", "kanagawa-wave", "fluoromachine", "synth", "silkcircuit",
+    "neofusion", "aurora", "lytmode",
   },
   callback = function()
     if vim.o.background == "dark" then return end
