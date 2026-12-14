@@ -1,14 +1,24 @@
 ---@type LazySpec
 return {
-  { "flazz/vim-colorschemes", commit = "fd8f122cef604330c96a6a6e434682dbdfb878c9", lazy = false, priority = 950 },
-  { "RRethy/base16-nvim", commit = "9c56a279357d39b8d2f07089d925ee9914572ba5", lazy = false, priority = 1000 },
+  {
+    "flazz/vim-colorschemes",
+    commit = "fd8f122cef604330c96a6a6e434682dbdfb878c9",
+    lazy = false,
+    priority = 950,
+    config = function(plugin)
+      -- Standalone themes take precedence over copies in the collection.
+      vim.opt.runtimepath:remove(plugin.dir)
+      vim.opt.runtimepath:append(plugin.dir)
+    end,
+  },
+  { "RRethy/base16-nvim", commit = "9c56a279357d39b8d2f07089d925ee9914572ba5", lazy = false, priority = 950 },
   {
     "tinted-theming/tinted-nvim",
     commit = "ee28e6f09e402839c129c9eea160472eab93c8f9",
     lazy = false,
     priority = 1000,
     main = "tinted-nvim",
-    opts = {},
+    opts = { apply_scheme_on_startup = false },
   },
   { "RazikSF/lumina-themes", commit = "f3f63a599d81bcf3647e014b4f346ad5b1ae27ca", lazy = false, priority = 1000 },
   { "heritage-themes/heritage-themes.nvim", commit = "15c9dc660691cc03aa7d0e6d4c1d7f7f021a7815", lazy = false, priority = 1000 },
