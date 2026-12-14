@@ -71,12 +71,14 @@ return {
                 end, themes)
               end,
               confirm = function(picker, item)
-                picker:close()
-                if not item then return end
+                local name = item and item.text
+                if not (name and require("workstation_themes")[name]) then
+                  picker:close()
+                  return
+                end
                 picker.preview.state.colorscheme = nil
+                picker:close()
                 vim.schedule(function()
-                  local name = item.text
-                  if not name:match("^[%w_%-]+$") then return end
                   local ok = pcall(vim.cmd.colorscheme, name)
                   if not ok then
                     vim.notify("Could not load theme: " .. name, vim.log.levels.ERROR)

@@ -3,19 +3,17 @@
 -- NOTE: We highly recommend setting up the Lua Language Server (`:LspInstall lua_ls`)
 --       as this provides autocomplete and documentation while editing
 
--- Set dark before these schemes load so switching from Latte cannot
--- inherit a light background or reload the previous Catppuccin variant.
+-- Apply the picker palette mode before the scheme reads 'background'.
+local workstation_themes = require("workstation_themes")
 local theme_group = vim.api.nvim_create_augroup("WorkstationThemes", { clear = true })
 vim.api.nvim_create_autocmd("ColorSchemePre", {
   group = theme_group,
-  pattern = {
-    "nord", "kanagawa-wave", "fluoromachine", "synth", "silkcircuit",
-    "neofusion", "aurora", "lytmode",
-  },
-  callback = function()
-    if vim.o.background == "dark" then return end
+  callback = function(event)
+    if not workstation_themes[event.match] then return end
+    local mode = event.match == "catppuccin-latte" and "light" or "dark"
+    if vim.o.background == mode then return end
     vim.g.colors_name = nil
-    vim.o.background = "dark"
+    vim.o.background = mode
   end,
 })
 -- Synth leaves the existing highlights and active scheme name in place.
@@ -34,7 +32,7 @@ vim.api.nvim_create_autocmd("ColorScheme", {
 local theme_file = vim.fn.stdpath("state") .. "/colorscheme"
 local saved_theme = vim.fn.filereadable(theme_file) == 1 and vim.fn.readfile(theme_file)[1] or nil
 
-if not (saved_theme and require("workstation_themes")[saved_theme]) then
+if not (saved_theme and workstation_themes[saved_theme]) then
   saved_theme = "catppuccin-latte"
 end
 
